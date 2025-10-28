@@ -3,7 +3,7 @@ Unit Tests for Calculator
 Students start with 2 passing tests, then add more
 """
 import pytest
-from src.calculator import add, divide, subtract
+from src.calculator import add, divide, subtract, multiply
 
 class TestBasicOperations:
     """Test basic arithmetic operations"""
@@ -24,9 +24,9 @@ class TestMultiplyDivideWithValidation:
     def test_multiply_input_validation(self):
         """Test multiply rejects non-numeric inputs."""
         with pytest.raises(TypeError, match="Both arguments must be numbers"):
-            multiply("5", 3)
+            multiply('a', 3)
         with pytest.raises(TypeError, match="Both arguments must be numbers"):
-            multiply(5, "3")
+            multiply(5, 'b')
     
     def test_divide_input_validation(self):
         """Test divide rejects non-numeric inputs."""
